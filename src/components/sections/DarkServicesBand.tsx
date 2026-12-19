@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   Check,
@@ -10,6 +11,7 @@ import {
   Compass,
   Images,
   Maximize,
+  X,
 } from "lucide-react";
 import {
   CORE_SERVICES,
@@ -121,13 +123,24 @@ export function DarkServicesBand({
   onSelectRoom,
 }: DarkServicesBandProps) {
   const [photoIndex, setPhotoIndex] = useState(0);
+  const [modalOpen, setModalOpen] = useState(false);
 
   const currentRoom =
     ROOM_DESIGNS.find((r) => r.id === activeRoom) || ROOM_DESIGNS[0];
 
-  const handleSelectRoom = (id: RoomZoneId) => {
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [modalOpen]);
+
+  const handleSelectRoom = (id: RoomZoneId, openPopup = false) => {
     onSelectRoom(id);
     setPhotoIndex(0);
+    if (openPopup) setModalOpen(true);
   };
 
   const photos = currentRoom.gallery;
@@ -167,7 +180,7 @@ export function DarkServicesBand({
                   key={room.id}
                   room={room}
                   selected={room.id === currentRoom.id}
-                  onSelect={() => handleSelectRoom(room.id)}
+                  onSelect={() => handleSelectRoom(room.id, true)}
                 />
               ))}
             </div>
@@ -399,6 +412,169 @@ export function DarkServicesBand({
           ))}
         </div>
       </div>
+
+      {/* 5-Design Room Showcase Popup Modal */}
+      <AnimatePresence>
+        {modalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="room-5-designs-modal-title"
+            className="fixed inset-0 z-50 bg-[#08101D]/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+            onClick={() => setModalOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.97 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#101C2E] border border-white/15 p-5 sm:p-8 text-white shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                aria-label="Close room 5-design gallery"
+                className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full border border-white/20 bg-[#08101D]/80 text-white flex items-center justify-center hover:bg-[#F4B400] hover:text-[#08101D] transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              {/* Top Room Switcher Tabs */}
+              <div className="flex flex-wrap items-center gap-2 pr-12">
+                {ROOM_DESIGNS.map((room) => {
+                  const isSelected = room.id === currentRoom.id;
+                  return (
+                    <button
+                      key={room.id}
+                      type="button"
+                      onClick={() => handleSelectRoom(room.id)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                        isSelected
+                          ? "bg-[#F4B400] text-[#08101D]"
+                          : "bg-white/10 text-[#CBD5E1] hover:bg-white/20"
+                      }`}
+                    >
+                      {room.name} ({room.gallery.length})
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h3
+                    id="room-5-designs-modal-title"
+                    className="font-display text-2xl sm:text-3xl font-extrabold text-white"
+                  >
+                    {currentRoom.cardTitle} — 5 Designs
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1">
+                    {currentRoom.vastuZone} · {currentRoom.dimensions}
+                  </p>
+                </div>
+                <span className="rounded-full bg-[#08101D] border border-[#F4B400]/45 px-3 py-1 text-xs font-mono font-bold text-[#F4B400]">
+                  Design {safeIndex + 1} / {photos.length}
+                </span>
+              </div>
+
+              {/* Large Active Design Photo */}
+              <div className="mt-5 relative aspect-video w-full rounded-2xl overflow-hidden border border-white/15 bg-[#08101D]">
+                <Image
+                  src={activePhoto.src}
+                  alt={`${currentRoom.name} - ${activePhoto.title}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 960px"
+                  className="object-cover"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08101D]/80 via-transparent to-transparent" />
+
+                <button
+                  type="button"
+                  onClick={prevPhoto}
+                  aria-label="Previous design"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#08101D]/80 border border-white/25 text-white flex items-center justify-center hover:bg-[#F4B400] hover:text-[#08101D] transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextPhoto}
+                  aria-label="Next design"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#08101D]/80 border border-white/25 text-white flex items-center justify-center hover:bg-[#F4B400] hover:text-[#08101D] transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+
+                <div className="absolute bottom-4 left-4 right-4">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#F4B400]">
+                    {activePhoto.styleTag}
+                  </span>
+                  <p className="font-display text-lg sm:text-xl font-bold text-white">
+                    {activePhoto.title}
+                  </p>
+                </div>
+              </div>
+
+              {/* All 5 Design Cards */}
+              <div className="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-3">
+                {photos.map((photo, idx) => {
+                  const isActive = idx === safeIndex;
+                  return (
+                    <button
+                      key={photo.src}
+                      type="button"
+                      onClick={() => setPhotoIndex(idx)}
+                      className={`group text-left rounded-xl overflow-hidden border-2 transition-all cursor-pointer bg-[#0A1322] ${
+                        isActive
+                          ? "border-[#F4B400] ring-2 ring-[#F4B400]/35"
+                          : "border-white/15 opacity-80 hover:opacity-100 hover:border-white/40"
+                      }`}
+                    >
+                      <div className="relative aspect-video w-full overflow-hidden">
+                        <Image
+                          src={photo.src}
+                          alt={photo.title}
+                          fill
+                          sizes="200px"
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <span className="absolute top-1.5 left-1.5 rounded bg-[#08101D]/85 px-1.5 py-0.5 text-[10px] font-bold text-[#F4B400]">
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <div className="p-2">
+                        <p className="text-[11px] font-bold text-white line-clamp-1">
+                          {photo.title}
+                        </p>
+                        <p className="text-[10px] text-[#CBD5E1] line-clamp-1">
+                          {photo.styleTag}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-white/12 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs text-[#CBD5E1]">
+                  {currentRoom.headline}
+                </p>
+                <a
+                  href="#estimator"
+                  onClick={() => setModalOpen(false)}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#F4B400] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#08101D] hover:brightness-105 transition-all cursor-pointer"
+                >
+                  <span>Get Quote for {currentRoom.name}</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
