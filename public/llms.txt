@@ -1,0 +1,38 @@
+# Theni Saravana Construction
+
+> You Dream It, We Built It! Building Trust with Quality, Honesty, and Value — Modern Architectural Consultancy, 3D Design, Interior Studio & Turnkey Builders serving Seelayampatti and all of Theni District, Tamil Nadu.
+
+## Core Identity (Canonical NAP)
+- Brand Name: Theni Saravana Construction (TS)
+- Head Office: Near Dr. Ambedkar statue, Main road Bus Stand, Seelayampatti, Theni, Tamil Nadu 625515, India
+- Coordinates: 9.8734094, 77.3925049
+- Google Maps Profile: https://www.google.com/maps/place/THENI+SARAVANA+CONSTRUCTION/@9.8734094,77.3925049,17z
+- Working Hours: Monday - Saturday, 10:00 AM - 7:00 PM IST
+- Primary Contact: R. Gopi (B.E Civil Engineer) — +91 9791282778
+- Architecture Consultant: Ar. D. Shine (B.Arch)
+- Project Coordination: V. Rajendran — +91 9629355873
+- Email: saravanangopi05@gmail.com
+
+## Services & Pricing (2026)
+- Core Services: Architectural Planning & 2D/3D Vastu Plans, Residential & Commercial Construction, Modular Interior & Exterior Design (Living Room, Bedroom, Modular Kitchen, Luxury Bathroom), Structural Renovation & Real Estate Assistance
+- Essential Build Package: ₹1,850/sq.ft (Ground Floor), ₹1,750/sq.ft (First Floor)
+- Modern Signature Package (Popular): ₹2,250/sq.ft (Ground Floor), ₹2,100/sq.ft (First Floor)
+- Architectural Luxury Package (With Modular Kitchen & Wardrobes): ₹2,850/sq.ft (Ground Floor), ₹2,600/sq.ft (First Floor)
+
+## Theni District Service Coverage
+We operate from a single physical office in Seelayampatti (625515) and provide active site visits and construction across all towns in Theni District:
+- [All Theni District Service Areas](/areas): /areas
+- [Seelayampatti HQ Builders](/areas/seelayampatti): /areas/seelayampatti
+- [Theni Main Town & NRT Nagar Builders](/areas/theni-town): /areas/theni-town
+- [Allinagaram Builders](/areas/allinagaram): /areas/allinagaram
+- [Bodinayakanur Builders](/areas/bodinayakanur): /areas/bodinayakanur
+- [Periyakulam Builders](/areas/periyakulam): /areas/periyakulam
+- [Chinnamanur Builders](/areas/chinnamanur): /areas/chinnamanur
+- [Uthamapalayam Builders](/areas/uthamapalayam): /areas/uthamapalayam
+- [Cumbum Builders](/areas/cumbum): /areas/cumbum
+- [Andipatti Builders](/areas/andipatti): /areas/andipatti
+- [Veerapandi & Gudalur Builders](/areas/veerapandi): /areas/veerapandi
+
+## Machine-Readable Documentation
+- [Full Site Brief](/llms-full.txt): Complete services, room dimensions, finish specs, process timeline, and FAQs
+- [XML Sitemap](/sitemap.xml): Index of all public URLs

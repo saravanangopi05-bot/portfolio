@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   ChevronLeft,
   ChevronRight,
@@ -15,17 +16,7 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { BUSINESS_INFO, TESTIMONIALS } from "@/data/siteData";
-
-const SERVICE_AREAS = [
-  "Seelayampatti",
-  "Theni Main Town",
-  "Allinagaram",
-  "Bodinayakanur",
-  "Periyakulam",
-  "Chinnamanur",
-  "Uthamapalayam",
-  "Cumbum",
-];
+import { THENI_SERVICE_AREAS } from "@/data/seoData";
 
 export function TestimonialsAndFooter() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -218,13 +209,14 @@ export function TestimonialsAndFooter() {
                 </address>
 
                 <div className="pt-2 flex flex-wrap gap-1.5">
-                  {SERVICE_AREAS.map((area) => (
-                    <span
-                      key={area}
-                      className="rounded-lg bg-white/8 border border-white/10 px-2.5 py-1 text-[11px] text-[#CBD5E1]"
+                  {THENI_SERVICE_AREAS.map((area) => (
+                    <Link
+                      key={area.slug}
+                      href={`/areas/${area.slug}`}
+                      className="rounded-lg bg-white/8 border border-white/10 px-2.5 py-1 text-[11px] text-[#CBD5E1] hover:border-[#F4B400] hover:text-[#F4B400] transition-colors"
                     >
-                      {area}
-                    </span>
+                      {area.name}
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -263,6 +255,26 @@ export function TestimonialsAndFooter() {
                     <li>
                       <a href="#packages" className="hover:text-[#F4B400] transition-colors">
                         Packages
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#faq" className="hover:text-[#F4B400] transition-colors">
+                        Cost & FAQs
+                      </a>
+                    </li>
+                    <li>
+                      <Link href="/areas" className="hover:text-[#F4B400] transition-colors">
+                        Theni District Areas
+                      </Link>
+                    </li>
+                    <li>
+                      <a href="/sitemap.xml" className="hover:text-[#F4B400] transition-colors">
+                        XML Sitemap
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/llms.txt" className="hover:text-[#F4B400] transition-colors">
+                        AI Brief (llms.txt)
                       </a>
                     </li>
                   </ul>
